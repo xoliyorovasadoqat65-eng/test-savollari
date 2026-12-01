@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BilimRing — Interaktiv Test Platformasi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button class="brand" onclick="goHome()">Bilim<span>Ring</span></button>
+
+      <nav class="nav-actions">
+        <button class="btn btn-ghost" onclick="goHome()">Bosh sahifa</button>
+        <button class="btn btn-ghost" onclick="openCreator()">+ Test tuzish</button>
+      </nav>
+
+      <div class="music-box" aria-label="Musiqa pleyeri">
+        <span class="music-label">Musiqa:</span>
+        <button id="music1Btn" class="chip-btn" onclick="toggleMusic(1)">♪ Sho‘x 1</button>
+        <button id="music2Btn" class="chip-btn" onclick="toggleMusic(2)">♪ Sho‘x 2</button>
+        <button id="musicOffBtn" class="chip-btn active" onclick="stopMusic()">O‘chiq</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 1. BOSH SAHIFA -->
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <span class="badge">5 fan • 3 daraja • 150+ tayyor savol</span>
+        <h1>Bilimingizni sinang va o‘z testingizni yarating</h1>
+        <p>
+          Fanni tanlang, qiyinlik darajasi va vaqtni belgilang, sho‘x ritm ostida test
+          yeching yoki o‘zingiz yangi savollar qo‘shing.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary btn-lg" onclick="openSubjects()">
+            Testni boshlash
+          </button>
+          <button class="btn btn-secondary btn-lg" onclick="openCreator()">
+            Yangi test tuzish
+          </button>
+        </div>
+
+        <!-- Bosh sahifada tezkor test kartasi -->
+        <div class="quick-test-card">
+          <div class="quick-test-info">
+            <h3>Tezkor Test Moduli</h3>
+            <p>
+              Bosish orqali 5 ta asosiy fan kategoriyasiga o‘ting: Matematika va Mantiq,
+              Ingliz tili, IT va Dasturlash, Tarix, Ona tili va Adabiyot.
+            </p>
+          </div>
+          <button class="btn btn-primary" onclick="openSubjects()">
+            Fanlarni ko‘rish →
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <strong>5 ta</strong>
+          <span>Asosiy fan yo‘nalishi</span>
+        </div>
+        <div class="stat-card">
+          <strong>3 bosqich</strong>
+          <span>Oddiy, O‘rta va Qiyin</span>
+        </div>
+        <div class="stat-card">
+          <strong>150 ta</strong>
+          <span>Boshlang‘ich savol (har darajada 10 ta)</span>
+        </div>
+        <div class="stat-card">
+          <strong>2 ta</strong>
+          <span>Sho‘x fon musiqasi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FANLAR KATEGORIYASI -->
+    <section id="subjectsView" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Fanlar kategoriyasi</h2>
+          <p>Test topshirmoqchi bo‘lgan fanni tanlang</p>
+        </div>
+        <button class="btn btn-ghost" onclick="goHome()">← Bosh sahifa</button>
+      </div>
+
+      <div id="subjectsGrid" class="subjects-grid"></div>
+    </section>
+
+    <!-- 3. DARAJA VA VAQT BELGILASH OYNASI -->
+    <section id="setupView" class="view">
+      <div class="section-head">
+        <div>
+          <h2 id="setupSubjectTitle">Fan sozlamalari</h2>
+          <p>Qiyinlik darajasi va vaqtni belgilab, testni boshlang</p>
+        </div>
+        <button class="btn btn-ghost" onclick="openSubjects()">← Fanlar</button>
+      </div>
+
+      <div class="setup-card">
+        <div class="form-group">
+          <label>1. Qiyinlik darajasini tanlang</label>
+          <div class="option-row" id="difficultyOptions">
+            <button type="button" class="select-pill active" data-diff="oddiy" onclick="selectDifficulty('oddiy')">
+              Oddiy <small>(10 ball / savol)</small>
+            </button>
+            <button type="button" class="select-pill" data-diff="orta" onclick="selectDifficulty('orta')">
+              O‘rta <small>(20 ball / savol)</small>
+            </button>
+            <button type="button" class="select-pill" data-diff="qiyin" onclick="selectDifficulty('qiyin')">
+              Qiyin <small>(30 ball / savol)</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>2. Vaqt chegarasini belgilang</label>
+          <div class="option-row" id="timeOptions">
+            <button type="button" class="select-pill active" data-time="60" onclick="selectTime(60)">
+              1 daqiqa
+            </button>
+            <button type="button" class="select-pill" data-time="180" onclick="selectTime(180)">
+              3 daqiqa
+            </button>
+            <button type="button" class="select-pill" data-time="300" onclick="selectTime(300)">
+              5 daqiqa
+            </button>
+            <button type="button" class="select-pill" data-time="0" onclick="selectTime(0)">
+              Vaqtsiz
+            </button>
+          </div>
+        </div>
+
+        <div id="setupSummary" class="setup-summary"></div>
+
+        <div class="setup-footer">
+          <button class="btn btn-primary btn-lg" onclick="startQuiz()">
+            Testni boshlash ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TEST JARAYONI -->
+    <section id="quizView" class="view">
+      <div class="quiz-topbar">
+        <div>
+          <span id="quizMeta" class="badge">Fan • Daraja</span>
+          <div id="quizCounter" class="quiz-counter">Savol 1 / 10</div>
+        </div>
+        <div id="timerBox" class="timer-box">⏱ 01:00</div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+
+      <div class="question-card">
+        <h2 id="questionText">Savol matni</h2>
+        <div id="optionsList" class="options-list"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()" disabled>
+          Keyingi savol →
+        </button>
+        <button class="btn btn-ghost" onclick="finishQuiz(true)">
+          Testni yakunlash
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. NATIJALAR -->
+    <section id="resultView" class="view">
+      <div class="result-card">
+        <span class="badge">Natija</span>
+        <h2 id="resultTitle">Test yakunlandi!</h2>
+        <p id="resultSubtitle"></p>
+
+        <div class="result-stats">
+          <div class="stat-card">
+            <strong id="scoreValue">0</strong>
+            <span>To‘plangan ball</span>
+          </div>
+          <div class="stat-card">
+            <strong id="correctValue">0 / 0</strong>
+            <span>To‘g‘ri javoblar</span>
+          </div>
+          <div class="stat-card">
+            <strong id="accuracyValue">0%</strong>
+            <span>Aniqlik</span>
+          </div>
+        </div>
+
+        <div id="reviewList" class="review-list"></div>
+
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="openSubjects()">Yangi test yechish</button>
+          <button class="btn btn-secondary" onclick="goHome()">Bosh sahifa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TEST TUZISH KONSTRUKTORI -->
+    <section id="creatorView" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Yangi test savoli qo‘shish</h2>
+          <p>O‘zingiz yangi savol yarating — u tanlangan fan va darajaga qo‘shiladi</p>
+        </div>
+        <button class="btn btn-ghost" onclick="goHome()">← Bosh sahifa</button>
+      </div>
+
+      <form id="creatorForm" class="setup-card" onsubmit="saveCustomQuestion(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="newSubject">Fan</label>
+            <select id="newSubject" required></select>
+          </div>
+          <div class="form-group">
+            <label for="newDifficulty">Qiyinlik darajasi</label>
+            <select id="newDifficulty" required>
+              <option value="oddiy">Oddiy (10 ball)</option>
+              <option value="orta">O‘rta (20 ball)</option>
+              <option value="qiyin">Qiyin (30 ball)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="newQuestion">Savol matni</label>
+          <input id="newQuestion" type="text" placeholder="Masalan: Python'da ro‘yxat qanday belgilanadi?" required />
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="opt0">A variant</label>
+            <input id="opt0" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="opt1">B variant</label>
+            <input id="opt1" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="opt2">C variant</label>
+            <input id="opt2" type="text" required />
+          </div>
+          <div class="form-group">
+            <label for="opt3">D variant</label>
+            <input id="opt3" type="text" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="correctOpt">To‘g‘ri javob</label>
+          <select id="correctOpt">
+            <option value="0">A variant</option>
+            <option value="1">B variant</option>
+            <option value="2">C variant</option>
+            <option value="3">D variant</option>
+          </select>
+        </div>
+
+        <div class="setup-footer">
+          <button type="submit" class="btn btn-primary">Savolni saqlash</button>
+          <span id="creatorMsg" class="creator-msg"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
